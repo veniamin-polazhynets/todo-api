@@ -1,9 +1,7 @@
 import "dotenv/config";
+import { db } from "./db/db"
 import express from "express";
-import { DATABASE_URL, PORT } from "./config";
-import { drizzle } from "drizzle-orm/node-postgres";
-
-const db = drizzle(DATABASE_URL)
+import { PORT } from "./config";
 
 const app = express();
 
