@@ -1,0 +1,19 @@
+import { Request, Response, Router } from "express";
+import { authService } from "../service/auth.service";
+
+export const authRouter = Router();
+
+authRouter.post("/register", async (req: Request, res: Response) => {
+    try {
+        const user = await authService.registration(req.body);
+        res.status(201).json(user);
+    } catch (error: any) {
+        if (error.message === "User with this email already exists") {
+            console.error(error)
+            res.status(400).json({ error: error.message });
+        } else {
+            console.error(error);
+            res.status(500).json({ error: "Server error" });
+        }
+    }
+});

@@ -8,7 +8,7 @@ export interface User {
 export interface CreateUserDto {
     email: string;
     password: string;
-    login: string;
+    login: string | null;
 }
 
 export interface UpdateUserDto {
@@ -18,7 +18,7 @@ export interface UpdateUserDto {
 }
 
 export interface UserResponse {
-    id: number
-    email: string
-    login: string
+    id: number;
+    email: string;
+    login: string;
 }
