@@ -32,6 +32,15 @@ export const usersRepository = {
         return user || null
     },
 
+    async findUserByLogin(login: string) {
+        const [user] = await db
+        .select()
+        .from(usersTable)
+        .where(eq(usersTable.login, login))
+
+        return user || null;
+    },
+
     async findUserByEmailOrLogin(emailOrLogin: string) {
         const [user] = await db
             .select()

@@ -7,10 +7,16 @@ export const authService = {
     async registration(dto: CreateUserDto): Promise<UserResponse> {
         const hashedPassword = await hashPassword(dto.password);
 
-        const existingUser = await usersRepository.findUserByEmail(dto.email);
+        const existingEmail = await usersRepository.findUserByEmail(dto.email);
 
-        if (existingUser) {
+        if (existingEmail) {
             throw new Error("User with this email already exists");
+        }
+
+        const existingLogin = await usersRepository.findUserByLogin(dto.login!);
+
+        if (existingLogin) {
+            throw new Error("User with this login already exists");
         }
 
         const login = dto.login && dto.login.trim() !== "" ? dto.login : null;
@@ -35,20 +41,22 @@ export const authService = {
     },
 
     async login(dto: LoginDto): Promise<string> {
-        const user = await usersRepository.findUserByEmailOrLogin(dto.emailOrLogin);
+        const user = await usersRepository.findUserByEmailOrLogin(
+            dto.emailOrLogin,
+        );
 
         if (!user) {
             throw new Error("User does not exist");
         }
 
-        const isHashesEqual = await compareHash(dto.password, user.password)
+        const isHashesEqual = await compareHash(dto.password, user.password);
 
         if (isHashesEqual === false) {
-            throw new Error("Invalid password")
+            throw new Error("Invalid password");
         }
 
-        const token = await jsonwebtoken.createToken(String(user.id))
+        const token = jsonwebtoken.createToken(String(user.id));
 
-        return token
+        return token;
     },
 };
