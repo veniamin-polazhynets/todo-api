@@ -1,7 +1,7 @@
 export interface User {
     id: number;
     email: string;
-    password: string;
+    passwordHash: string;
     login: string;
 }
 
@@ -15,6 +15,11 @@ export interface UpdateUserDto {
     email: string;
     password: string;
     login: string;
+}
+
+export interface LoginDto {
+    emailOrLogin: string,
+    password: string
 }
 
 export interface UserResponse {

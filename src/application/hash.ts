@@ -5,6 +5,6 @@ export const hashPassword = async (password: string): Promise<string> => {
     return hash
 }
 
-export const comparePassword = async (password: string, hash: string): Promise<boolean> => {
+export const compareHash = async (password: string, hash: string): Promise<boolean> => {
     return await bcrypt.compare(password, hash)
 }

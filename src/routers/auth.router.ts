@@ -9,10 +9,28 @@ authRouter.post("/register", async (req: Request, res: Response) => {
         res.status(201).json(user);
     } catch (error: any) {
         if (error.message === "User with this email already exists") {
-            console.error(error)
+            console.error(error);
             res.status(400).json({ error: error.message });
         } else {
             console.error(error);
+            res.status(500).json({ error: "Server error" });
+        }
+    }
+});
+
+authRouter.post("/login", async (req: Request, res: Response) => {
+    try {
+        const token = await authService.login(req.body);
+        res.status(200).json(token);
+    } catch (error: any) {
+        console.error(error);
+        
+        if (
+            error.message === "User does not exist" ||
+            error.message === "Invalid password"
+        ) {
+            res.status(400).json({ error: error.message });
+        } else {
             res.status(500).json({ error: "Server error" });
         }
     }

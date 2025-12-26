@@ -1,5 +1,5 @@
-import { eq } from "drizzle-orm"
-import { CreateUserDto, UpdateUserDto, UserResponse } from "../types/user"
+import { eq, or } from "drizzle-orm"
+import { CreateUserDto, UpdateUserDto } from "../types/user"
 import { db } from "./db"
 import { usersTable } from "./schema"
 
@@ -29,6 +29,20 @@ export const usersRepository = {
         .from(usersTable)
         .where(eq(usersTable.email, email))
 
-        return user
+        return user || null
+    },
+
+    async findUserByEmailOrLogin(emailOrLogin: string) {
+        const [user] = await db
+            .select()
+            .from(usersTable)
+            .where(
+                or(
+                    eq(usersTable.email, emailOrLogin),
+                    eq(usersTable.login, emailOrLogin),
+                ),
+            );
+
+            return user || null
     }
 }
