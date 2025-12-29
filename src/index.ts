@@ -1,5 +1,4 @@
 import "dotenv/config";
-import { db } from "./db/db"
 import express from "express";
 import { PORT } from "./config";
 import { authRouter } from "./routers/auth.router";

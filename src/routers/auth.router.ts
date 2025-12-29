@@ -1,9 +1,10 @@
 import { Request, Response, Router } from "express";
 import { authService } from "../service/auth.service";
+import { registerValidation } from "../validation/register.validation";
 
 export const authRouter = Router();
 
-authRouter.post("/register", async (req: Request, res: Response) => {
+authRouter.post("/register", registerValidation, async (req: Request, res: Response) => {
     try {
         const user = await authService.registration(req.body);
         res.status(201).json(user);
