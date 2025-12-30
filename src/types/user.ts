@@ -18,8 +18,8 @@ export interface UpdateUserDto {
 }
 
 export interface LoginDto {
-    emailOrLogin: string,
-    password: string
+    emailOrLogin: string;
+    password: string;
 }
 
 export interface UserResponse {

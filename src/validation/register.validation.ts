@@ -34,5 +34,5 @@ export const registerValidation = (
             .json({ error: "Login must be 3-30 characters length" });
     }
 
-    next()
+    next();
 };

@@ -1,42 +1,39 @@
-import { eq, or } from "drizzle-orm"
-import { CreateUserDto, UpdateUserDto } from "../types/user"
-import { db } from "./db"
-import { usersTable } from "./schema"
+import { eq, or } from "drizzle-orm";
+import { CreateUserDto, UpdateUserDto } from "../types/user";
+import { db } from "./db";
+import { usersTable } from "./schema";
 
 export const usersRepository = {
     async createUser(data: CreateUserDto) {
-        const [user] = await db
-        .insert(usersTable)
-        .values(data)
-        .returning()
+        const [user] = await db.insert(usersTable).values(data).returning();
 
-        return user
+        return user;
     },
 
     async updateLogin(userId: number, login: string) {
         const [user] = await db
-        .update(usersTable)
-        .set({ login })
-        .where(eq(usersTable.id, userId))
-        .returning()
+            .update(usersTable)
+            .set({ login })
+            .where(eq(usersTable.id, userId))
+            .returning();
 
-        return user
+        return user;
     },
 
     async findUserByEmail(email: string) {
         const [user] = await db
-        .select()
-        .from(usersTable)
-        .where(eq(usersTable.email, email))
+            .select()
+            .from(usersTable)
+            .where(eq(usersTable.email, email));
 
-        return user || null
+        return user || null;
     },
 
     async findUserByLogin(login: string) {
         const [user] = await db
-        .select()
-        .from(usersTable)
-        .where(eq(usersTable.login, login))
+            .select()
+            .from(usersTable)
+            .where(eq(usersTable.login, login));
 
         return user || null;
     },
@@ -52,6 +49,6 @@ export const usersRepository = {
                 ),
             );
 
-            return user || null
-    }
-}
+        return user || null;
+    },
+};
