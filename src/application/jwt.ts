@@ -1,9 +1,15 @@
 import jwt from "jsonwebtoken";
 import { SECRET_KEY } from "../config";
+import { JwtPayload } from "../types/jwt";
 
 export const jsonwebtoken = {
-    createToken(userId: string) {
-        const token = jwt.sign({ userId }, SECRET_KEY, { expiresIn: "1h" });
-        return token;
+    createToken(userId: number) {
+        return jwt.sign({ userId }, SECRET_KEY, { expiresIn: "1h" });
+    },
+
+    verifyToken(token: string): JwtPayload {
+        const payload = jwt.verify(token, SECRET_KEY);
+
+        return payload as JwtPayload;
     },
 };

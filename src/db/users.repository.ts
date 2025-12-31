@@ -1,5 +1,5 @@
 import { eq, or } from "drizzle-orm";
-import { CreateUserDto, UpdateUserDto } from "../types/user";
+import { CreateUserDto } from "../types/user";
 import { db } from "./db";
 import { usersTable } from "./schema";
 
