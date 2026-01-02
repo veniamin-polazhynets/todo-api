@@ -55,7 +55,7 @@ export const authService = {
             throw new Error("Invalid password");
         }
 
-        const token = jsonwebtoken.createToken(String(user.id));
+        const token = jsonwebtoken.createToken(user.id);
 
         return token;
     },

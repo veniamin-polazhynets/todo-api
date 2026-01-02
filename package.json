@@ -7,7 +7,7 @@
   "author": "Veniamin Polazhynets",
   "license": "MIT",
   "scripts": {
-    "dev": "ts-node-dev src/index.ts",
+    "dev": "ts-node-dev --files src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js"
   },

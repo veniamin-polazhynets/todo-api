@@ -51,4 +51,13 @@ export const usersRepository = {
 
         return user || null;
     },
+
+    async findUserById(id: number) {
+        const [user] = await db
+            .select()
+            .from(usersTable)
+            .where(eq(usersTable.id, id));
+        
+        return user || null
+    },
 };
