@@ -1,26 +1,26 @@
 import { eq, or } from "drizzle-orm";
-import { CreateUserDto } from "../types/user";
+import { CreateUserDao, CreateUserDto, User } from "../types/user";
 import { db } from "./db";
 import { usersTable } from "./schema";
 
 export const usersRepository = {
-    async createUser(data: CreateUserDto) {
-        const [user] = await db.insert(usersTable).values(data).returning();
+    async createUser(dao: CreateUserDao): Promise<User> {
+        const [user] = await db.insert(usersTable).values(dao).returning();
 
         return user;
     },
 
-    async updateLogin(userId: number, login: string) {
+    async updateLogin(id: number, login: string): Promise<User> {
         const [user] = await db
             .update(usersTable)
             .set({ login })
-            .where(eq(usersTable.id, userId))
+            .where(eq(usersTable.id, id))
             .returning();
 
         return user;
     },
 
-    async findUserByEmail(email: string) {
+    async findUserByEmail(email: string): Promise<User> {
         const [user] = await db
             .select()
             .from(usersTable)
@@ -29,7 +29,7 @@ export const usersRepository = {
         return user || null;
     },
 
-    async findUserByLogin(login: string) {
+    async findUserByLogin(login: string): Promise<User> {
         const [user] = await db
             .select()
             .from(usersTable)
@@ -38,7 +38,7 @@ export const usersRepository = {
         return user || null;
     },
 
-    async findUserByEmailOrLogin(emailOrLogin: string) {
+    async findUserByEmailOrLogin(emailOrLogin: string): Promise<User> {
         const [user] = await db
             .select()
             .from(usersTable)
@@ -52,12 +52,12 @@ export const usersRepository = {
         return user || null;
     },
 
-    async findUserById(id: number) {
+    async findUserById(id: number): Promise<User> {
         const [user] = await db
             .select()
             .from(usersTable)
             .where(eq(usersTable.id, id));
-        
-        return user || null
+
+        return user || null;
     },
 };

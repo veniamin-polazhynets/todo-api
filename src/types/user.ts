@@ -2,7 +2,7 @@ export interface User {
     id: number;
     email: string;
     passwordHash: string;
-    login: string;
+    login: string | null;
 }
 
 export interface CreateUserDto {
@@ -11,10 +11,10 @@ export interface CreateUserDto {
     login: string | null;
 }
 
-export interface UpdateUserDto {
-    email: string;
-    password: string;
-    login: string;
+export interface CreateUserDao {
+    email: string
+    passwordHash: string
+    login: string | null
 }
 
 export interface LoginDto {

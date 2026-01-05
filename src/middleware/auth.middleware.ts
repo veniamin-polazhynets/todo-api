@@ -6,26 +6,25 @@ export const authMiddleware = (
     res: Response,
     next: NextFunction,
 ) => {
-    const authHeader = req.headers.authorization
-
+    const authHeader = req.headers.authorization;
 
     if (!authHeader) {
         return res.status(401).json({ error: "No authorization header" });
     }
 
-    const [type, token] = authHeader.split(" ")
-    
+    const [type, token] = authHeader.split(" ");
+
     if (type !== "Bearer" || !token) {
-        return res.status(401).json({ error: "Invalid authorization format" })
+        return res.status(401).json({ error: "Invalid authorization format" });
     }
 
     try {
-        const payload = jsonwebtoken.verifyToken(token)
+        const payload = jsonwebtoken.verifyToken(token);
 
-        req.user = { id: payload.userId }
+        req.user = { id: payload.userId };
 
-        next()
+        next();
     } catch (error) {
-        return res.status(401).json({ error: "Invalid or expired token" })
+        return res.status(401).json({ error: "Invalid or expired token" });
     }
 };
