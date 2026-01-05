@@ -12,9 +12,9 @@ export interface CreateUserDto {
 }
 
 export interface CreateUserDao {
-    email: string
-    passwordHash: string
-    login: string | null
+    email: string;
+    passwordHash: string;
+    login: string | null;
 }
 
 export interface LoginDto {

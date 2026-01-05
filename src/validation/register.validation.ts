@@ -28,10 +28,12 @@ export const registerValidation = (
             .json({ error: "Password must be 8-30 characters length" });
     }
 
-    if (login.length < 3 || login.length > 30) {
-        return res
-            .status(400)
-            .json({ error: "Login must be 3-30 characters length" });
+    if (login) {
+        if (login.length < 3 || login.length > 30) {
+            return res
+                .status(400)
+                .json({ error: "Login must be 3-30 characters length" });
+        }
     }
 
     next();
