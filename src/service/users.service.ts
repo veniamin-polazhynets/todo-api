@@ -1,17 +1,61 @@
+import { compareHash } from "../application/hash";
 import { usersRepository } from "../db/users.repository";
+import { UserResponse } from "../types/user";
 
 export const usersService = {
-    async getMyProfile(id: number) {
-        const user = await usersRepository.findUserById(id);
+    async getMyProfile(userId: number): Promise<UserResponse> {
+        const user = await usersRepository.findUserById(userId);
 
         if (!user) {
             throw new Error("User not found");
+        }
+
+        if (!user.login) {
+            throw new Error("User login is not set");
         }
 
         return {
             id: user.id,
             email: user.email,
             login: user.login,
+        };
+    },
+
+    async updateMyProfile(
+        userId: number,
+        newLogin: string,
+        password: string,
+    ): Promise<UserResponse> {
+        const user = await usersRepository.findUserById(userId);
+
+        if (!user) {
+            throw new Error("User not found");
+        }
+
+        if (newLogin === user.login) {
+            throw new Error("You are already using this login");
+        }
+
+        if (newLogin) {
+            const existingLogin =
+                await usersRepository.findUserByLogin(newLogin);
+            if (existingLogin) {
+                throw new Error("User with this login already exists");
+            }
+        }
+
+        const isHashesEqual = await compareHash(password, user.passwordHash);
+
+        if (isHashesEqual === false) {
+            throw new Error("Invalid password");
+        }
+
+        await usersRepository.updateLogin(userId, newLogin);
+
+        return {
+            id: user.id,
+            email: user.email,
+            login: newLogin,
         };
     },
 };

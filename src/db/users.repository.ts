@@ -1,5 +1,5 @@
 import { eq, or } from "drizzle-orm";
-import { CreateUserDao, CreateUserDto, User } from "../types/user";
+import { CreateUserDao, User } from "../types/user";
 import { db } from "./db";
 import { usersTable } from "./schema";
 
@@ -10,11 +10,11 @@ export const usersRepository = {
         return user;
     },
 
-    async updateLogin(id: number, login: string): Promise<User> {
+    async updateLogin(userId: number, login: string): Promise<User> {
         const [user] = await db
             .update(usersTable)
             .set({ login })
-            .where(eq(usersTable.id, id))
+            .where(eq(usersTable.id, userId))
             .returning();
 
         return user;
@@ -52,11 +52,11 @@ export const usersRepository = {
         return user || null;
     },
 
-    async findUserById(id: number): Promise<User> {
+    async findUserById(userId: number): Promise<User> {
         const [user] = await db
             .select()
             .from(usersTable)
-            .where(eq(usersTable.id, id));
+            .where(eq(usersTable.id, userId));
 
         return user || null;
     },
