@@ -58,4 +58,22 @@ export const usersService = {
             login: newLogin,
         };
     },
+
+    async deleteMyAccount(userId: number, password: string): Promise<number> {
+        const user = await usersRepository.findUserById(userId);
+
+        if (!user) {
+            throw new Error("User not found");
+        }
+
+        const isHashesEqual = await compareHash(password, user.passwordHash);
+
+        if (isHashesEqual === false) {
+            throw new Error("Invalid password");
+        }
+
+        await usersRepository.deleteUser(userId);
+
+        return userId
+    },
 };

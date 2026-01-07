@@ -60,4 +60,14 @@ export const usersRepository = {
 
         return user || null;
     },
+
+    async deleteUser(userId: number): Promise<number | null> {
+        const result = await db
+            .delete(usersTable)
+            .where(eq(usersTable.id, userId))
+            .returning({ deletedUserId: usersTable.id });
+
+        if (result.length === 0) return null;
+        return result[0].deletedUserId;
+    },
 };
