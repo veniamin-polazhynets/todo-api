@@ -1,3 +1,7 @@
+import {
+    BadRequestError,
+    NotFoundError,
+} from "../application/errors/http.errors";
 import { compareHash, hashPassword } from "../application/hash";
 import { jsonwebtoken } from "../application/jwt";
 import { usersRepository } from "../db/users.repository";
@@ -10,7 +14,7 @@ export const authService = {
         const existingEmail = await usersRepository.findUserByEmail(dto.email);
 
         if (existingEmail) {
-            throw new Error("User with this email already exists");
+            throw new BadRequestError("User with this email already exists");
         }
 
         const login = dto.login && dto.login.trim() !== "" ? dto.login : null;
@@ -18,7 +22,9 @@ export const authService = {
         if (login) {
             const existingLogin = await usersRepository.findUserByLogin(login);
             if (existingLogin) {
-                throw new Error("User with this login already exists");
+                throw new BadRequestError(
+                    "User with this login already exists",
+                );
             }
         }
 
@@ -47,7 +53,7 @@ export const authService = {
         );
 
         if (!user) {
-            throw new Error("User does not exist");
+            throw new NotFoundError("User does not exist");
         }
 
         const isHashesEqual = await compareHash(
@@ -56,7 +62,7 @@ export const authService = {
         );
 
         if (isHashesEqual === false) {
-            throw new Error("Invalid password");
+            throw new BadRequestError("Invalid password");
         }
 
         const token = jsonwebtoken.createToken(user.id);

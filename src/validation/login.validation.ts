@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import emailValidator from "email-validator";
+import { BadRequestError } from "../application/errors/http.errors";
 
 export const loginValidation = (
     req: Request,
@@ -13,33 +14,29 @@ export const loginValidation = (
         typeof emailOrLogin !== "string" ||
         emailOrLogin.trim() === ""
     ) {
-        return res.status(400).json({ error: "Email or login is required" });
+        throw new BadRequestError("Email or login is required");
     }
 
     if (emailOrLogin.includes("@")) {
         const isEmailValid = emailValidator.validate(emailOrLogin);
 
         if (!isEmailValid) {
-            return res.status(400).json({
-                error: "Email is incorrect. Example: user@domain.com",
-            });
+            throw new BadRequestError(
+                "Email is incorrect. Example: user@domain.com",
+            );
         }
     } else {
         if (emailOrLogin.length < 3 || emailOrLogin.length > 30) {
-            return res
-                .status(400)
-                .json({ error: "Login must be 3-30 characters length" });
+            throw new BadRequestError("Login must be 3-30 characters length");
         }
     }
 
     if (!password || typeof password !== "string" || password.trim() === "") {
-        return res.status(400).json({ error: "Password is required" });
+        throw new BadRequestError("Password is required");
     }
 
     if (password.length < 8 || password.length > 30) {
-        return res
-            .status(400)
-            .json({ error: "Password must be 8-30 characters length" });
+        throw new BadRequestError("Password must be 8-30 characters length");
     }
 
     next();

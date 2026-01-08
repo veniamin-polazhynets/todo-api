@@ -21,7 +21,7 @@ REST API for a To-Do List application built with Express, PostgreSQL and Drizzle
     - [ ] Get Tasks
     - [ ] Update Task
     - [ ] Delete Task
-- [ ] Error Handling
+- [x] Error Handling
 - [ ] Input Validation
 ### Optional Features
 - [ ] Email Verification

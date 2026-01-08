@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import { BadRequestError } from "../application/errors/http.errors";
 
 export const accountDeletionValidation = (
     req: Request,
@@ -8,13 +9,11 @@ export const accountDeletionValidation = (
     const { password } = req.body;
 
     if (!password || typeof password !== "string" || password.trim() === "") {
-        return res.status(400).json({ error: "Password is required" });
+        throw new BadRequestError("Password is required");
     }
 
     if (password.length < 8 || password.length > 30) {
-        return res
-            .status(400)
-            .json({ error: "Password must be 8-30 characters length" });
+        throw new BadRequestError("Password must be 8-30 characters length");
     }
 
     next();
