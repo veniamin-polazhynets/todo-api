@@ -43,6 +43,13 @@
       "when": 1767596141495,
       "tag": "0005_young_mole_man",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1768197752842,
+      "tag": "0006_stale_stryfe",
+      "breakpoints": true
     }
   ]
 }
