@@ -6,14 +6,18 @@ import { accountDeletionValidation } from "../validation/account-deletion.valida
 
 export const usersRouter = Router();
 
-usersRouter.get("/", authMiddleware, async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        const user = await usersService.getMyProfile(req.user.id);
-        res.status(200).json(user);
-    } catch (error) {
-        next(error)
-    }
-});
+usersRouter.get(
+    "/",
+    authMiddleware,
+    async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const user = await usersService.getMyProfile(req.user.id);
+            res.status(200).json(user);
+        } catch (error) {
+            next(error);
+        }
+    },
+);
 
 usersRouter.put(
     "/",
@@ -28,7 +32,7 @@ usersRouter.put(
             );
             res.status(200).json(user);
         } catch (error) {
-            next(error)
+            next(error);
         }
     },
 );
@@ -46,7 +50,7 @@ usersRouter.delete(
             );
             res.status(200).json({ deletedUserId });
         } catch (error) {
-            next(error)
+            next(error);
         }
     },
 );

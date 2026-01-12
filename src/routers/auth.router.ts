@@ -13,7 +13,7 @@ authRouter.post(
             const user = await authService.registration(req.body);
             res.status(201).json(user);
         } catch (error) {
-            next(error)
+            next(error);
         }
     },
 );
@@ -26,7 +26,7 @@ authRouter.post(
             const token = await authService.login(req.body);
             res.status(200).json(token);
         } catch (error) {
-            next(error)
+            next(error);
         }
     },
 );

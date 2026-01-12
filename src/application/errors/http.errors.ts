@@ -2,19 +2,19 @@ import { ApiError } from "./api.error";
 
 export class NotFoundError extends ApiError {
     constructor(message: string) {
-        super(404, message)
+        super(404, message);
     }
 }
 
 export class BadRequestError extends ApiError {
     constructor(message: string) {
-        super(400, message)
+        super(400, message);
     }
 }
 
 export class UnauthorizedError extends ApiError {
     constructor(message: string) {
-        super(401, message)
+        super(401, message);
     }
 }
 
