@@ -12,7 +12,7 @@ export const taskCreationValidation = (
         throw new BadRequestError("Enter new task");
     }
 
-    if (text.trim().length < 3 || text.length > 255) {
+    if (text.trim().length < 3 || text.trim().length > 255) {
         throw new BadRequestError("Task text must be 3-255 characters length");
     }
 

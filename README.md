@@ -17,7 +17,7 @@ REST API for a To-Do List application built with Express, PostgreSQL and Drizzle
     - [x] Update My Profile
     - [x] Delete My Account
 - [ ] Tasks CRUD
-    - [ ] Create Task
+    - [x] Create Task
     - [ ] Get Tasks
     - [ ] Update Task
     - [ ] Delete Task

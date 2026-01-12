@@ -12,7 +12,7 @@ export const loginChangeValidation = (
         throw new BadRequestError("Enter new login");
     }
 
-    if (newLogin.length < 3 || newLogin.length > 30) {
+    if (newLogin.trim().length < 3 || newLogin.trim().length > 30) {
         throw new BadRequestError("Login must be 3-30 characters length");
     }
 
@@ -20,7 +20,7 @@ export const loginChangeValidation = (
         throw new BadRequestError("Password is required");
     }
 
-    if (password.length < 8 || password.length > 30) {
+    if (password.trim().length < 8 || password.trim().length > 30) {
         throw new BadRequestError("Password must be 8-30 characters length");
     }
 

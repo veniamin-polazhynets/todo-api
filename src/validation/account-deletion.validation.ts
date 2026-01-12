@@ -12,7 +12,7 @@ export const accountDeletionValidation = (
         throw new BadRequestError("Password is required");
     }
 
-    if (password.length < 8 || password.length > 30) {
+    if (password.trim().length < 8 || password.trim().length > 30) {
         throw new BadRequestError("Password must be 8-30 characters length");
     }
 

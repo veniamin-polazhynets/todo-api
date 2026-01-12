@@ -23,12 +23,12 @@ export const registerValidation = (
         throw new BadRequestError("Password is required");
     }
 
-    if (password.length < 8 || password.length > 30) {
+    if (password.trim().length < 8 || password.trim().length > 30) {
         throw new BadRequestError("Password must be 8-30 characters length");
     }
 
     if (login) {
-        if (login.length < 3 || login.length > 30) {
+        if (login.trim().length < 3 || login.trim().length > 30) {
             throw new BadRequestError("Login must be 3-30 characters length");
         }
     }
