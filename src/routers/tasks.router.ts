@@ -18,3 +18,16 @@ tasksRouter.post(
         }
     },
 );
+
+tasksRouter.get(
+    "/",
+    authMiddleware,
+    async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const tasks = await tasksService.getMyTasks(req.user.id);
+            res.status(200).json(tasks);
+        } catch (error) {
+            next(error);
+        }
+    },
+);
