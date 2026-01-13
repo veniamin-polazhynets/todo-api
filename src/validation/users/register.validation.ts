@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import emailValidator from "email-validator";
-import { BadRequestError } from "../application/errors/http.errors";
+import { BadRequestError } from "../../application/errors/http.errors";
 
 export const registerValidation = (
     req: Request,

@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authService } from "../service/auth.service";
-import { registerValidation } from "../validation/register.validation";
-import { loginValidation } from "../validation/login.validation";
+import { registerValidation } from "../validation/users/register.validation";
+import { loginValidation } from "../validation/users/login.validation";
 
 export const authRouter = Router();
 

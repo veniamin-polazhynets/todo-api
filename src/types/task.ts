@@ -15,6 +15,16 @@ export interface CreateTaskDao {
     userId: number;
 }
 
+export interface UpdateTaskDto {
+    text?: string;
+    isDone?: boolean;
+}
+
+export interface UpdateTaskDao {
+    text?: string;
+    isDone?: boolean;
+}
+
 export interface TaskResponse {
     id: number;
     text: string;

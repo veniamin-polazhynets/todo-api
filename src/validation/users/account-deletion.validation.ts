@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { BadRequestError } from "../application/errors/http.errors";
+import { BadRequestError } from "../../application/errors/http.errors";
 
 export const accountDeletionValidation = (
     req: Request,

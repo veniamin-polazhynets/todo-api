@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { usersService } from "../service/users.service";
-import { loginChangeValidation } from "../validation/login-change.validation";
-import { accountDeletionValidation } from "../validation/account-deletion.validation";
+import { loginChangeValidation } from "../validation/users/login-change.validation";
+import { accountDeletionValidation } from "../validation/users/account-deletion.validation";
 
 export const usersRouter = Router();
 

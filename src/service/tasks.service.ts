@@ -1,5 +1,6 @@
+import { NotFoundError } from "../application/errors/http.errors";
 import { tasksRepository } from "../db/tasks.repository";
-import { CreateTaskDto, TaskResponse } from "../types/task";
+import { CreateTaskDto, TaskResponse, UpdateTaskDto } from "../types/task";
 
 export const tasksService = {
     async createTask(
@@ -19,5 +20,20 @@ export const tasksService = {
         const tasks = await tasksRepository.findTasksByUserId(userId);
 
         return tasks;
+    },
+
+    async updateTask(
+        taskId: number,
+        dto: UpdateTaskDto,
+    ): Promise<TaskResponse> {
+        const task = await tasksRepository.findTaskById(taskId);
+
+        if (!task) {
+            throw new NotFoundError("Task not found");
+        }
+
+        const updatedTask = await tasksRepository.updateTask(taskId, dto);
+
+        return updatedTask;
     },
 };
