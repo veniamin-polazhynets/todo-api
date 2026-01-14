@@ -4,7 +4,7 @@ import {
 } from "../application/errors/http.errors";
 import { compareHash } from "../application/hash";
 import { usersRepository } from "../db/users.repository";
-import { UserResponse } from "../types/user";
+import { UpdateUserDto, UserResponse } from "../types/user";
 
 export const usersService = {
     async getMyProfile(userId: number): Promise<UserResponse> {
@@ -27,8 +27,7 @@ export const usersService = {
 
     async updateMyProfile(
         userId: number,
-        newLogin: string,
-        password: string,
+        dto: UpdateUserDto,
     ): Promise<UserResponse> {
         const user = await usersRepository.findUserById(userId);
 
@@ -36,13 +35,13 @@ export const usersService = {
             throw new NotFoundError("User not found");
         }
 
-        if (newLogin === user.login) {
+        if (dto.newLogin === user.login) {
             throw new BadRequestError("You are already using this login");
         }
 
-        if (newLogin) {
+        if (dto.newLogin) {
             const existingLogin =
-                await usersRepository.findUserByLogin(newLogin);
+                await usersRepository.findUserByLogin(dto.newLogin);
             if (existingLogin) {
                 throw new BadRequestError(
                     "User with this login already exists",
@@ -50,18 +49,18 @@ export const usersService = {
             }
         }
 
-        const isHashesEqual = await compareHash(password, user.passwordHash);
+        const isHashesEqual = await compareHash(dto.password, user.passwordHash);
 
         if (isHashesEqual === false) {
             throw new BadRequestError("Invalid password");
         }
 
-        await usersRepository.updateLogin(userId, newLogin);
+        await usersRepository.updateLogin(userId, dto.newLogin);
 
         return {
             id: user.id,
             email: user.email,
-            login: newLogin,
+            login: dto.newLogin,
         };
     },
 

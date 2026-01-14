@@ -17,6 +17,11 @@ export interface CreateUserDao {
     login: string | null;
 }
 
+export interface UpdateUserDto {
+    newLogin: string;
+    password: string;
+}
+
 export interface LoginDto {
     emailOrLogin: string;
     password: string;
