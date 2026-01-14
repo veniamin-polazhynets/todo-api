@@ -37,4 +37,8 @@ export const tasksRepository = {
 
         return task;
     },
+
+    async deleteTask(taskId: number): Promise<void> {
+        await db.delete(tasksTable).where(eq(tasksTable.id, taskId));
+    },
 };

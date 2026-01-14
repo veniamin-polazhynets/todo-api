@@ -39,8 +39,23 @@ export const tasksService = {
         if (task.userId !== userId) {
             throw new ForbiddenError("Access denied");
         }
+
         const updatedTask = await tasksRepository.updateTask(taskId, dto);
 
         return updatedTask;
+    },
+
+    async deleteTask(taskId: number, userId: number): Promise<void> {
+        const task = await tasksRepository.findTaskById(taskId);
+
+        if (!task) {
+            throw new NotFoundError("Task not found");
+        }
+
+        if (task.userId !== userId) {
+            throw new ForbiddenError("Access denied");
+        }
+
+        await tasksRepository.deleteTask(taskId);
     },
 };

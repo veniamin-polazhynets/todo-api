@@ -50,3 +50,16 @@ tasksRouter.put(
         }
     },
 );
+
+tasksRouter.delete(
+    "/:id",
+    authMiddleware,
+    async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            await tasksService.deleteTask(+req.params.id, req.user.id);
+            res.sendStatus(204);
+        } catch (error) {
+            next(error);
+        }
+    },
+);
