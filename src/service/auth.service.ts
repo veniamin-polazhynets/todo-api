@@ -9,15 +9,16 @@ import { CreateUserDto, LoginDto, UserResponse } from "../types/user";
 
 export const authService = {
     async registration(dto: CreateUserDto): Promise<UserResponse> {
+        const email = dto.email.toLowerCase();
+        const login = dto.login?.trim() || null;
+
         const hashedPassword = await hashPassword(dto.password);
 
-        const existingEmail = await usersRepository.findUserByEmail(dto.email);
+        const existingEmail = await usersRepository.findUserByEmail(email);
 
         if (existingEmail) {
             throw new BadRequestError("User with this email already exists");
         }
-
-        const login = dto.login && dto.login.trim() !== "" ? dto.login : null;
 
         if (login) {
             const existingLogin = await usersRepository.findUserByLogin(login);
@@ -29,9 +30,9 @@ export const authService = {
         }
 
         const user = await usersRepository.createUser({
-            email: dto.email,
+            email: email,
             passwordHash: hashedPassword,
-            login,
+            login: login!,
         });
 
         if (!user.login) {
@@ -48,9 +49,11 @@ export const authService = {
     },
 
     async login(dto: LoginDto): Promise<string> {
-        const user = await usersRepository.findUserByEmailOrLogin(
-            dto.emailOrLogin,
-        );
+        const emailOrLogin = dto.emailOrLogin.includes("@")
+            ? dto.emailOrLogin.toLowerCase()
+            : dto.emailOrLogin.trim();
+
+        const user = await usersRepository.findUserByEmailOrLogin(emailOrLogin);
 
         if (!user) {
             throw new NotFoundError("User does not exist");

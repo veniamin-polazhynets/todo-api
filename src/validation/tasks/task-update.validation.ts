@@ -24,5 +24,9 @@ export const taskUpdateValidation = (
         throw new BadRequestError("isDone must be boolean");
     }
 
+    if (text === undefined && isDone === undefined) {
+        throw new BadRequestError("Nothing to update");
+    }
+
     next();
 };

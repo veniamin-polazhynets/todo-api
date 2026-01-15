@@ -3,7 +3,12 @@ import {
     NotFoundError,
 } from "../application/errors/http.errors";
 import { tasksRepository } from "../db/tasks.repository";
-import { CreateTaskDto, TaskResponse, UpdateTaskDto } from "../types/task";
+import {
+    CreateTaskDto,
+    TaskResponse,
+    UpdateTaskDao,
+    UpdateTaskDto,
+} from "../types/task";
 
 export const tasksService = {
     async createTask(
@@ -11,7 +16,7 @@ export const tasksService = {
         userId: number,
     ): Promise<TaskResponse> {
         const task = await tasksRepository.createTask({
-            text: dto.text,
+            text: dto.text.trim(),
             isDone: false,
             userId: userId,
         });
@@ -40,7 +45,20 @@ export const tasksService = {
             throw new ForbiddenError("Access denied");
         }
 
-        const updatedTask = await tasksRepository.updateTask(taskId, dto);
+        const updateData: UpdateTaskDao = {};
+
+        if (dto.text !== undefined) {
+            updateData.text = dto.text.trim();
+        }
+
+        if (dto.isDone !== undefined) {
+            updateData.isDone = dto.isDone;
+        }
+
+        const updatedTask = await tasksRepository.updateTask(
+            taskId,
+            updateData,
+        );
 
         return updatedTask;
     },

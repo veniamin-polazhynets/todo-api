@@ -1,8 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import { jsonwebtoken } from "../application/jwt";
-import { UnauthorizedError } from "../application/errors/http.errors";
+import {
+    NotFoundError,
+    UnauthorizedError,
+} from "../application/errors/http.errors";
+import { usersRepository } from "../db/users.repository";
 
-export const authMiddleware = (
+export const authMiddleware = async (
     req: Request,
     res: Response,
     next: NextFunction,
@@ -19,13 +23,17 @@ export const authMiddleware = (
         throw new UnauthorizedError("Invalid authorization format");
     }
 
+    let payload;
+
     try {
-        const payload = jsonwebtoken.verifyToken(token);
-
-        req.user = { id: payload.userId };
-
-        next();
+        payload = jsonwebtoken.verifyToken(token);
     } catch {
         throw new UnauthorizedError("Invalid or expired token");
+    }
+
+    const user = await usersRepository.findUserById(payload.userId);
+
+    if (!user) {
+        throw new UnauthorizedError("User no longer exists");
     }
 };

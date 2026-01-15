@@ -29,19 +29,21 @@ export const usersService = {
         userId: number,
         dto: UpdateUserDto,
     ): Promise<UserResponse> {
+        const newLogin = dto.newLogin.trim();
+
         const user = await usersRepository.findUserById(userId);
 
         if (!user) {
             throw new NotFoundError("User not found");
         }
 
-        if (dto.newLogin === user.login) {
+        if (newLogin === user.login) {
             throw new BadRequestError("You are already using this login");
         }
 
-        if (dto.newLogin) {
+        if (newLogin) {
             const existingLogin =
-                await usersRepository.findUserByLogin(dto.newLogin);
+                await usersRepository.findUserByLogin(newLogin);
             if (existingLogin) {
                 throw new BadRequestError(
                     "User with this login already exists",
@@ -49,18 +51,21 @@ export const usersService = {
             }
         }
 
-        const isHashesEqual = await compareHash(dto.password, user.passwordHash);
+        const isHashesEqual = await compareHash(
+            dto.password,
+            user.passwordHash,
+        );
 
         if (isHashesEqual === false) {
             throw new BadRequestError("Invalid password");
         }
 
-        await usersRepository.updateLogin(userId, dto.newLogin);
+        await usersRepository.updateLogin(userId, newLogin);
 
         return {
             id: user.id,
             email: user.email,
-            login: dto.newLogin,
+            login: newLogin,
         };
     },
 
