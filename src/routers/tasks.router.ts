@@ -1,15 +1,16 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { tasksService } from "../service/tasks.service";
-import { taskCreationValidation } from "../validation/tasks/task-creation.validation";
-import { taskUpdateValidation } from "../validation/tasks/task-update.validation";
+import { validate } from "../middleware/validation.middleware";
+import { createTaskSchema } from "../schemas/tasks/create-task.schema";
+import { updateTaskSchema } from "../schemas/tasks/update-task.schema";
 
 export const tasksRouter = Router();
 
 tasksRouter.post(
     "/",
     authMiddleware,
-    taskCreationValidation,
+    validate(createTaskSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task = await tasksService.createTask(req.body, req.user.id);
@@ -36,7 +37,7 @@ tasksRouter.get(
 tasksRouter.put(
     "/:id",
     authMiddleware,
-    taskUpdateValidation,
+    validate(updateTaskSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task = await tasksService.updateTask(

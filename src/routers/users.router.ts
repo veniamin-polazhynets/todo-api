@@ -1,8 +1,9 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { usersService } from "../service/users.service";
-import { loginChangeValidation } from "../validation/users/login-change.validation";
-import { accountDeletionValidation } from "../validation/users/account-deletion.validation";
+import { deleteUserSchema } from "../schemas/users/delete-user.schema";
+import { validate } from "../middleware/validation.middleware";
+import { updateUserSchema } from "../schemas/users/update-user.schema";
 
 export const usersRouter = Router();
 
@@ -22,7 +23,7 @@ usersRouter.get(
 usersRouter.put(
     "/",
     authMiddleware,
-    loginChangeValidation,
+    validate(updateUserSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const user = await usersService.updateMyProfile(
@@ -39,7 +40,7 @@ usersRouter.put(
 usersRouter.delete(
     "/",
     authMiddleware,
-    accountDeletionValidation,
+    validate(deleteUserSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const deletedUserId = req.user.id;

@@ -5,23 +5,24 @@ import {
 import { compareHash, hashPassword } from "../application/hash";
 import { jsonwebtoken } from "../application/jwt";
 import { usersRepository } from "../db/users.repository";
-import { CreateUserDto, LoginDto, UserResponse } from "../types/user";
+import { LoginDto } from "../schemas/users/login.schema";
+import { RegistrationDto } from "../schemas/users/registration.schema";
+import { UserResponse } from "../types/user";
 
 export const authService = {
-    async registration(dto: CreateUserDto): Promise<UserResponse> {
-        const email = dto.email.toLowerCase();
-        const login = dto.login?.trim() || null;
-
+    async registration(dto: RegistrationDto): Promise<UserResponse> {
         const hashedPassword = await hashPassword(dto.password);
 
-        const existingEmail = await usersRepository.findUserByEmail(email);
+        const existingEmail = await usersRepository.findUserByEmail(dto.email);
 
         if (existingEmail) {
             throw new BadRequestError("User with this email already exists");
         }
 
-        if (login) {
-            const existingLogin = await usersRepository.findUserByLogin(login);
+        if (dto.login) {
+            const existingLogin = await usersRepository.findUserByLogin(
+                dto.login,
+            );
             if (existingLogin) {
                 throw new BadRequestError(
                     "User with this login already exists",
@@ -30,9 +31,9 @@ export const authService = {
         }
 
         const user = await usersRepository.createUser({
-            email: email,
+            email: dto.email,
             passwordHash: hashedPassword,
-            login: login!,
+            login: dto.login,
         });
 
         if (!user.login) {
@@ -49,11 +50,9 @@ export const authService = {
     },
 
     async login(dto: LoginDto): Promise<string> {
-        const emailOrLogin = dto.emailOrLogin.includes("@")
-            ? dto.emailOrLogin.toLowerCase()
-            : dto.emailOrLogin.trim();
-
-        const user = await usersRepository.findUserByEmailOrLogin(emailOrLogin);
+        const user = await usersRepository.findUserByEmailOrLogin(
+            dto.emailOrLogin,
+        );
 
         if (!user) {
             throw new NotFoundError("User does not exist");

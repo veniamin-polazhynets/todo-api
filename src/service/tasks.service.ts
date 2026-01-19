@@ -3,12 +3,9 @@ import {
     NotFoundError,
 } from "../application/errors/http.errors";
 import { tasksRepository } from "../db/tasks.repository";
-import {
-    CreateTaskDto,
-    TaskResponse,
-    UpdateTaskDao,
-    UpdateTaskDto,
-} from "../types/task";
+import { CreateTaskDto } from "../schemas/tasks/create-task.schema";
+import { UpdateTaskDto } from "../schemas/tasks/update-task.schema";
+import { TaskResponse, UpdateTaskDao } from "../types/task";
 
 export const tasksService = {
     async createTask(
