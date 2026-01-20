@@ -38,20 +38,6 @@ export const usersRepository = {
         return user || null;
     },
 
-    async findUserByEmailOrLogin(emailOrLogin: string): Promise<User> {
-        const [user] = await db
-            .select()
-            .from(usersTable)
-            .where(
-                or(
-                    eq(usersTable.email, emailOrLogin),
-                    eq(usersTable.login, emailOrLogin),
-                ),
-            );
-
-        return user || null;
-    },
-
     async findUserById(userId: number): Promise<User> {
         const [user] = await db
             .select()

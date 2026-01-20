@@ -1,6 +1,6 @@
 import {
     BadRequestError,
-    NotFoundError,
+    UnauthorizedError,
 } from "../application/errors/http.errors";
 import { compareHash, hashPassword } from "../application/hash";
 import { jsonwebtoken } from "../application/jwt";
@@ -50,21 +50,23 @@ export const authService = {
     },
 
     async login(dto: LoginDto): Promise<string> {
-        const user = await usersRepository.findUserByEmailOrLogin(
-            dto.emailOrLogin,
-        );
+        const isEmail = dto.emailOrLogin.includes("@");
+
+        const user = isEmail
+            ? await usersRepository.findUserByEmail(dto.emailOrLogin)
+            : await usersRepository.findUserByLogin(dto.emailOrLogin);
 
         if (!user) {
-            throw new NotFoundError("User does not exist");
+            throw new UnauthorizedError("Invalid credentials");
         }
 
-        const isHashesEqual = await compareHash(
+        const isPasswordValid = await compareHash(
             dto.password,
             user.passwordHash,
         );
 
-        if (isHashesEqual === false) {
-            throw new BadRequestError("Invalid password");
+        if (!isPasswordValid) {
+            throw new UnauthorizedError("Invalid credentials");
         }
 
         const token = jsonwebtoken.createToken(user.id);
