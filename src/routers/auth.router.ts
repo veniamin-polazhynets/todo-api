@@ -18,21 +18,21 @@ export const authRouter = Router();
  *       content:
  *         application/json:
  *           schema:
- *               type: object
- *               properties:
- *                 email: 
- *                   type: string
- *                   example: user@domain.com
- *                 password:
- *                   type: string
- *                   example: 12345abc
- *                 login:
- *                   type: string
- *                   example: User
- *                   description: "Login (username) is optional. If not provided, the application will generate a default login: User_id"
- *               required:
- *                 - email
- *                 - password
+ *             type: object
+ *             properties:
+ *               email: 
+ *                 type: string
+ *                 example: user@domain.com
+ *               password:
+ *                 type: string
+ *                 example: 12345abc
+ *               login:
+ *                 type: string
+ *                 example: User
+ *                 description: "Login (username) is optional. If not provided, the application will generate a default login: User_id"
+ *             required:
+ *               - email
+ *               - password
  *     responses:
  *       201:
  *         description: User registered
@@ -51,7 +51,6 @@ export const authRouter = Router();
  *                   type: string    
  *                   example: User       
  */
-
 authRouter.post(
     "/register",
     validate(registrationSchema),

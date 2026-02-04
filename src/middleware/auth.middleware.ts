@@ -1,9 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { jsonwebtoken } from "../application/jwt";
-import {
-    NotFoundError,
-    UnauthorizedError,
-} from "../application/errors/http.errors";
+import { UnauthorizedError } from "../application/errors/http.errors";
 import { usersRepository } from "../db/users.repository";
 
 export const authMiddleware = async (
@@ -36,4 +33,8 @@ export const authMiddleware = async (
     if (!user) {
         throw new UnauthorizedError("User no longer exists");
     }
+
+    req.user = user
+
+    next()
 };

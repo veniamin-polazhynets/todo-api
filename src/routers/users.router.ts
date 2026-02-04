@@ -7,6 +7,33 @@ import { updateUserSchema } from "../schemas/users/update-user.schema";
 
 export const usersRouter = Router();
 
+/**
+ * @swagger
+ * /me:
+ *   get:
+ *     summary: Get current user profile
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Successfully got user profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   example: 1
+ *                 email:
+ *                   type: string
+ *                   example: user@domain.com
+ *                 login:
+ *                   type: string
+ *                   example: User
+ */
 usersRouter.get(
     "/",
     authMiddleware,
@@ -20,6 +47,49 @@ usersRouter.get(
     },
 );
 
+/**
+ * @swagger
+ * /me:
+ *   put:
+ *     summary: Update current user login
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               newLogin:
+ *                 type: string
+ *                 example: Cool_User
+ *               password:
+ *                 type: string
+ *                 example: 12345abc
+ *             required:
+ *               - newLogin
+ *               - password
+ *     responses:
+ *       200:
+ *         description: Successfully updated user login
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   example: 1
+ *                 email:
+ *                   type: string
+ *                   example: user@domain.com
+ *                 login:
+ *                   type: string
+ *                   example: Cool_User
+ */
 usersRouter.put(
     "/",
     authMiddleware,
@@ -37,6 +107,39 @@ usersRouter.put(
     },
 );
 
+/**
+ * @swagger
+ * /me:
+ *   delete:
+ *     summary: Delete current user account
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               password:
+ *                 type: string
+ *                 example: 12345abc
+ *             required:
+ *               - password
+ *     responses:
+ *       200:
+ *         description: Successfully deleted user account
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   example: 1
+ */
 usersRouter.delete(
     "/",
     authMiddleware,
@@ -46,7 +149,7 @@ usersRouter.delete(
             const deletedUserId = req.user.id;
             await usersService.deleteMyAccount(
                 deletedUserId,
-                req.body.password,
+                req.body,
             );
             res.status(200).json({ deletedUserId });
         } catch (error) {
