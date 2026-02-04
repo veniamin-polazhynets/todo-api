@@ -33,10 +33,10 @@ export const authService = {
         const user = await usersRepository.createUser({
             email: dto.email,
             passwordHash: hashedPassword,
-            login: dto.login,
+            login: dto.login ?? null,
         });
 
-        if (!user.login) {
+        if (user.login === null) {
             const defaultLogin = `User_${user.id}`;
             await usersRepository.updateLogin(user.id, defaultLogin);
             user.login = defaultLogin;

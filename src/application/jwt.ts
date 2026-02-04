@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { SECRET_KEY } from "../config";
+import { SECRET_KEY } from "../config/config";
 import { JwtPayload } from "../types/jwt";
 
 export const jsonwebtoken = {
