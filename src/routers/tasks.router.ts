@@ -7,6 +7,45 @@ import { updateTaskSchema } from "../schemas/tasks/update-task.schema";
 
 export const tasksRouter = Router();
 
+/**
+ * @swagger
+ * /me/tasks:
+ *   post:
+ *     summary: Create new task
+ *     tags:
+ *       - Tasks
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               text:
+ *                 type: string
+ *                 example: Walk the dog
+ *             required:
+ *               - text
+ *     responses:
+ *       201:
+ *         description: Successfully created task
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   example: 1
+ *                 text:
+ *                   type: string
+ *                   example: Walk the dog
+ *                 isDone:
+ *                   type: boolean
+ *                   example: false
+ */
 tasksRouter.post(
     "/",
     authMiddleware,
@@ -21,6 +60,35 @@ tasksRouter.post(
     },
 );
 
+/**
+ * @swagger
+ * /me/tasks:
+ *   get:
+ *     summary: Get tasks
+ *     tags:
+ *       - Tasks
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Successfully got tasks
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                     example: 1
+ *                   text:
+ *                     type: string
+ *                     example: Walk the dog
+ *                   isDone:
+ *                     type: boolean
+ *                     example: false
+ */
 tasksRouter.get(
     "/",
     authMiddleware,
@@ -34,6 +102,51 @@ tasksRouter.get(
     },
 );
 
+/**
+ * @swagger
+ * /me/tasks/{id}:
+ *   put:
+ *     summary: Update task
+ *     tags:
+ *       - Tasks
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           required: true
+ *           example: 1
+ *           description: The id of the task you want to update
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               text:
+ *                 type: string
+ *                 example: Clean the room
+ *               isDone:
+ *                 type: boolean
+ *                 example: true
+ *     responses:
+ *       200:
+ *         description: Successfully updated task
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 text:
+ *                   type: string
+ *                   example: Clean the room
+ *                 isDone:
+ *                   type: boolean
+ *                   example: true
+ */
 tasksRouter.put(
     "/:id",
     authMiddleware,
@@ -52,6 +165,27 @@ tasksRouter.put(
     },
 );
 
+/**
+ * @swagger
+ * /me/tasks/{id}:
+ *   delete:
+ *     summary: Delete task
+ *     tags:
+ *       - Tasks
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           required: true
+ *           example: 1
+ *           description: The id of the task you want to delete
+ *     responses:
+ *       204:
+ *         description: Successfully deleted task
+ */
 tasksRouter.delete(
     "/:id",
     authMiddleware,
