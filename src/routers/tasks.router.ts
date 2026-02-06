@@ -45,6 +45,13 @@ export const tasksRouter = Router();
  *                 isDone:
  *                   type: boolean
  *                   example: false
+ *                 userId:
+ *                   type: string
+ *                   example: 1
+ *       400:
+ *         $ref: '#/components/responses/BadRequest' 
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized' 
  */
 tasksRouter.post(
     "/",
@@ -88,6 +95,11 @@ tasksRouter.post(
  *                   isDone:
  *                     type: boolean
  *                     example: false
+ *                   userId:
+ *                     type: string
+ *                     example: 1
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'   
  */
 tasksRouter.get(
     "/",
@@ -146,6 +158,17 @@ tasksRouter.get(
  *                 isDone:
  *                   type: boolean
  *                   example: true
+ *                 userId:
+ *                   type: string
+ *                   example: 1
+ *       400:
+ *         $ref: '#/components/responses/BadRequest' 
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/Forbidden'  
+ *       404:
+ *         $ref: '#/components/responses/NotFound' 
  */
 tasksRouter.put(
     "/:id",
@@ -185,6 +208,12 @@ tasksRouter.put(
  *     responses:
  *       204:
  *         description: Successfully deleted task
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/Forbidden'  
+ *       404:
+ *         $ref: '#/components/responses/NotFound' 
  */
 tasksRouter.delete(
     "/:id",

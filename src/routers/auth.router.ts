@@ -49,7 +49,9 @@ export const authRouter = Router();
  *                   example: user@domain.com
  *                 login:
  *                   type: string    
- *                   example: User       
+ *                   example: User
+ *       400:
+ *         $ref: '#/components/responses/BadRequest'       
  */
 authRouter.post(
     "/register",
@@ -97,6 +99,8 @@ authRouter.post(
  *               properties:
  *                 token:
  *                   type: string
+ *       400:
+ *         $ref: '#/components/responses/BadRequest' 
  */
 authRouter.post(
     "/login",

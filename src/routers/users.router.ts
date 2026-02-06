@@ -33,6 +33,8 @@ export const usersRouter = Router();
  *                 login:
  *                   type: string
  *                   example: User
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized' 
  */
 usersRouter.get(
     "/",
@@ -89,6 +91,10 @@ usersRouter.get(
  *                 login:
  *                   type: string
  *                   example: Cool_User
+ *       400:
+ *         $ref: '#/components/responses/BadRequest' 
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized' 
  */
 usersRouter.put(
     "/",
@@ -139,6 +145,10 @@ usersRouter.put(
  *                 id:
  *                   type: integer
  *                   example: 1
+ *       400:
+ *         $ref: '#/components/responses/BadRequest' 
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized' 
  */
 usersRouter.delete(
     "/",

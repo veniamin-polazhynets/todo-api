@@ -19,6 +19,20 @@ const options = {
                     bearerFormat: "JWT",
                 },
             },
+            responses: {
+                BadRequest: {
+                    description: "Validation error"
+                },
+                Unauthorized: {
+                    description: "Missing, invalid or expired token"
+                },
+                Forbidden: {
+                    description: "Access denied"
+                },
+                NotFound: {
+                    description: "Resource or entity not found"
+                }
+            }
         },
         security: [{ bearerAuth: [] }],
     },
