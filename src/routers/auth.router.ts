@@ -20,7 +20,7 @@ export const authRouter = Router();
  *           schema:
  *             type: object
  *             properties:
- *               email: 
+ *               email:
  *                 type: string
  *                 example: user@domain.com
  *               password:
@@ -48,10 +48,10 @@ export const authRouter = Router();
  *                   type: string
  *                   example: user@domain.com
  *                 login:
- *                   type: string    
+ *                   type: string
  *                   example: User
  *       400:
- *         $ref: '#/components/responses/BadRequest'       
+ *         $ref: '#/components/responses/BadRequest'
  */
 authRouter.post(
     "/register",
@@ -100,7 +100,7 @@ authRouter.post(
  *                 token:
  *                   type: string
  *       400:
- *         $ref: '#/components/responses/BadRequest' 
+ *         $ref: '#/components/responses/BadRequest'
  */
 authRouter.post(
     "/login",

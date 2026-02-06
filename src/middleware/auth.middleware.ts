@@ -34,7 +34,7 @@ export const authMiddleware = async (
         throw new UnauthorizedError("User no longer exists");
     }
 
-    req.user = user
+    req.user = user;
 
-    next()
+    next();
 };

@@ -34,7 +34,7 @@ export const usersRouter = Router();
  *                   type: string
  *                   example: User
  *       401:
- *         $ref: '#/components/responses/Unauthorized' 
+ *         $ref: '#/components/responses/Unauthorized'
  */
 usersRouter.get(
     "/",
@@ -92,9 +92,9 @@ usersRouter.get(
  *                   type: string
  *                   example: Cool_User
  *       400:
- *         $ref: '#/components/responses/BadRequest' 
+ *         $ref: '#/components/responses/BadRequest'
  *       401:
- *         $ref: '#/components/responses/Unauthorized' 
+ *         $ref: '#/components/responses/Unauthorized'
  */
 usersRouter.put(
     "/",
@@ -146,9 +146,9 @@ usersRouter.put(
  *                   type: integer
  *                   example: 1
  *       400:
- *         $ref: '#/components/responses/BadRequest' 
+ *         $ref: '#/components/responses/BadRequest'
  *       401:
- *         $ref: '#/components/responses/Unauthorized' 
+ *         $ref: '#/components/responses/Unauthorized'
  */
 usersRouter.delete(
     "/",
@@ -157,10 +157,7 @@ usersRouter.delete(
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const deletedUserId = req.user.id;
-            await usersService.deleteMyAccount(
-                deletedUserId,
-                req.body,
-            );
+            await usersService.deleteMyAccount(deletedUserId, req.body);
             res.status(200).json({ deletedUserId });
         } catch (error) {
             next(error);

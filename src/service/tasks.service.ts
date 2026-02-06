@@ -18,13 +18,17 @@ export const tasksService = {
             userId: userId,
         });
 
-        return task;
+        return {
+            id: task.id,
+            text: task.text,
+            isDone: task.isDone,
+        };
     },
 
     async getMyTasks(userId: number): Promise<TaskResponse[]> {
         const tasks = await tasksRepository.findTasksByUserId(userId);
 
-        return tasks;
+        return tasks.map(({ userId, ...task }) => task);
     },
 
     async updateTask(
@@ -52,12 +56,11 @@ export const tasksService = {
             updateData.isDone = dto.isDone;
         }
 
-        const updatedTask = await tasksRepository.updateTask(
-            taskId,
-            updateData,
-        );
+        await tasksRepository.updateTask(taskId, updateData);
 
-        return updatedTask;
+        const { userId: _, ...response } = task;
+
+        return response;
     },
 
     async deleteTask(taskId: number, userId: number): Promise<void> {

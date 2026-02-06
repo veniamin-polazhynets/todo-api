@@ -21,18 +21,18 @@ const options = {
             },
             responses: {
                 BadRequest: {
-                    description: "Validation error"
+                    description: "Validation error",
                 },
                 Unauthorized: {
-                    description: "Missing, invalid or expired token"
+                    description: "Missing, invalid or expired token",
                 },
                 Forbidden: {
-                    description: "Access denied"
+                    description: "Access denied",
                 },
                 NotFound: {
-                    description: "Resource or entity not found"
-                }
-            }
+                    description: "Resource or entity not found",
+                },
+            },
         },
         security: [{ bearerAuth: [] }],
     },
