@@ -18,38 +18,14 @@ export const authRouter = Router();
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               email:
- *                 type: string
- *                 example: user@domain.com
- *               password:
- *                 type: string
- *                 example: 12345abc
- *               login:
- *                 type: string
- *                 example: User
- *                 description: "Login (username) is optional. If not provided, the application will generate a default login: User_id"
- *             required:
- *               - email
- *               - password
+ *             $ref: '#/components/schemas/Register'
  *     responses:
  *       201:
  *         description: User registered
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                   example: 1
- *                 email:
- *                   type: string
- *                   example: user@domain.com
- *                 login:
- *                   type: string
- *                   example: User
+ *               $ref: '#/components/schemas/UserResponse'
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  */
@@ -78,27 +54,14 @@ authRouter.post(
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               emailOrLogin:
- *                 type: string
- *                 example: user@domain.com
- *               password:
- *                 type: string
- *                 example: 12345abc
- *             required:
- *               - emailOrLogin
- *               - password
+ *             $ref: '#/components/schemas/Login'
  *     responses:
  *       200:
  *         description: User logged in
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 token:
- *                   type: string
+ *               $ref: '#/components/schemas/Token'
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  */

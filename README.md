@@ -77,6 +77,6 @@ SECRET_KEY=your_secret_key
 - [x] Input Validation
     - _Input data validation using Zod schemas_
 ### Optional Features
-- [ ] Swagger API documentation
+- [x] Swagger API documentation
 - [ ] Email Verification
 - [ ] Password Reset

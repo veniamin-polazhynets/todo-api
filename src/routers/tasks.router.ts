@@ -21,30 +21,14 @@ export const tasksRouter = Router();
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               text:
- *                 type: string
- *                 example: Walk the dog
- *             required:
- *               - text
+ *             $ref: '#/components/schemas/CreateTask'
  *     responses:
  *       201:
  *         description: Successfully created task
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                   example: 1
- *                 text:
- *                   type: string
- *                   example: Walk the dog
- *                 isDone:
- *                   type: boolean
- *                   example: false
+ *               $ref: '#/components/schemas/TaskResponse'
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  *       401:
@@ -81,17 +65,7 @@ tasksRouter.post(
  *             schema:
  *               type: array
  *               items:
- *                 type: object
- *                 properties:
- *                   id:
- *                     type: integer
- *                     example: 1
- *                   text:
- *                     type: string
- *                     example: Walk the dog
- *                   isDone:
- *                     type: boolean
- *                     example: false
+ *                 $ref: '#/components/schemas/TaskResponse'
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
@@ -130,28 +104,18 @@ tasksRouter.get(
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               text:
- *                 type: string
- *                 example: Clean the room
- *               isDone:
- *                 type: boolean
- *                 example: true
+ *             $ref: '#/components/schemas/UpdateTask'
  *     responses:
  *       200:
  *         description: Successfully updated task
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 text:
- *                   type: string
- *                   example: Clean the room
- *                 isDone:
- *                   type: boolean
- *                   example: true
+ *               $ref: '#/components/schemas/TaskResponse'
+ *             example:
+ *               id: 1
+ *               text: Clean the room
+ *               isDone: true
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  *       401:

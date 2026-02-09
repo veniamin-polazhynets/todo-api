@@ -22,17 +22,7 @@ export const usersRouter = Router();
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                   example: 1
- *                 email:
- *                   type: string
- *                   example: user@domain.com
- *                 login:
- *                   type: string
- *                   example: User
+ *               $ref: '#/components/schemas/UserResponse'
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
@@ -63,34 +53,18 @@ usersRouter.get(
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               newLogin:
- *                 type: string
- *                 example: Cool_User
- *               password:
- *                 type: string
- *                 example: 12345abc
- *             required:
- *               - newLogin
- *               - password
+ *             $ref: '#/components/schemas/UpdateUserProfile'
  *     responses:
  *       200:
  *         description: Successfully updated user login
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                   example: 1
- *                 email:
- *                   type: string
- *                   example: user@domain.com
- *                 login:
- *                   type: string
- *                   example: Cool_User
+ *               $ref: '#/components/schemas/UserResponse'
+ *             example:
+ *               id: 1
+ *               email: user@domain.com
+ *               login: Cool_User
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  *       401:
@@ -127,24 +101,14 @@ usersRouter.put(
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               password:
- *                 type: string
- *                 example: 12345abc
- *             required:
- *               - password
+ *             $ref: '#/components/schemas/DeleteUserAccount'
  *     responses:
  *       200:
  *         description: Successfully deleted user account
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 id:
- *                   type: integer
- *                   example: 1
+ *               $ref: '#/components/schemas/DeleteUserResponse'
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  *       401:
