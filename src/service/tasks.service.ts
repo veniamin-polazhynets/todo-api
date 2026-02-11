@@ -56,11 +56,16 @@ export const tasksService = {
             updateData.isDone = dto.isDone;
         }
 
-        await tasksRepository.updateTask(taskId, updateData);
+        const updatedTask = await tasksRepository.updateTask(
+            taskId,
+            updateData,
+        );
 
-        const { userId: _, ...response } = task;
-
-        return response;
+        return {
+            id: updatedTask.id,
+            text: updatedTask.text,
+            isDone: updatedTask.isDone,
+        };
     },
 
     async deleteTask(taskId: number, userId: number): Promise<void> {
