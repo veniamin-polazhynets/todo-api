@@ -7,7 +7,7 @@ import { errorMiddleware } from "./middleware/error.middleware";
 import { tasksRouter } from "./routers/tasks.router";
 import { setupSwagger } from "./config/swagger";
 
-const app = express();
+export const app = express();
 
 app.use(express.json());
 
