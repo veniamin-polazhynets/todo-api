@@ -10,10 +10,13 @@ This application is created for managing daily tasks. Users can register and man
 - Express
 - PostgreSQL
 - Drizzle ORM
+- Zod
+- Swagger
+- Render (Deployment)
 
 ## Features
 - User registration
-- Login with email or login (username)
+- Log in with email or login (username)
 - JWT authentication
 - CRUD operations for tasks
 - Input validation with Zod
@@ -76,6 +79,8 @@ SECRET_KEY=your_secret_key
     - _Centralized error handling using Express middleware and custom HTTP error classes_
 - [x] Input Validation
     - _Input data validation using Zod schemas_
+- [ ] Integration Tests
+    - _Automated API testing using Jest & Supertest_
 ### Optional Features
 - [x] Swagger API documentation
 - [ ] Email Verification

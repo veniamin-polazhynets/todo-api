@@ -37,7 +37,6 @@ const options = {
                         login: {
                             type: "string",
                             example: "User",
-                            required: false,
                             description:
                                 "Login (username) is optional. If not provided, the application will generate a default login: User_id",
                         },

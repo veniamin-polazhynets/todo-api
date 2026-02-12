@@ -46,7 +46,7 @@ authRouter.post(
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Login
+ *     summary: Log in
  *     tags:
  *       - Auth
  *     requestBody:
