@@ -7,7 +7,7 @@ describe("Auth", () => {
     describe("POST /auth/register", () => {
         it("should return 201 when a user is created", async () => {
             const response = await request(app).post("/auth/register").send({
-                email: "test@example.com",
+                email: "auth@example.com",
                 password: "12345678",
             });
 
@@ -19,7 +19,7 @@ describe("Auth", () => {
 
         it("should return 400 when invalid credentials are received or email or login exist", async () => {
             const response = await request(app).post("/auth/register").send({
-                email: "test",
+                email: "auth",
                 password: "1234",
             });
 
@@ -30,12 +30,12 @@ describe("Auth", () => {
     describe("POST /auth/login", () => {
         it("should return 200 when a token is received", async () => {
             await request(app).post("/auth/register").send({
-                email: "test@example.com",
+                email: "auth@example.com",
                 password: "12345678",
             });
 
             const response = await request(app).post("/auth/login").send({
-                emailOrLogin: "test@example.com",
+                emailOrLogin: "auth@example.com",
                 password: "12345678",
             });
 
@@ -45,7 +45,7 @@ describe("Auth", () => {
 
         it("should return 400 when invalid credentials are received", async () => {
             const response = await request(app).post("/auth/login").send({
-                emailOrLogin: "test",
+                emailOrLogin: "auth",
                 password: "1234",
             });
 
