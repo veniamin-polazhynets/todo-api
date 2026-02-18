@@ -4,16 +4,24 @@ import { db } from "../db/db";
 import { usersTable } from "../db/schema";
 
 const createAndLoginUser = async () => {
-    await request(app).post("/auth/register").send({
-        email: "user@example.com",
-        password: "12345678",
-        login: "User",
-    });
+    const unique = +Date.now() + Math.random();
 
-    const response = await request(app).post("/auth/login").send({
-        emailOrLogin: "user@example.com",
-        password: "12345678",
-    });
+    const registerResponse = await request(app)
+        .post("/auth/register")
+        .send({
+            email: `user${unique}@example.com`,
+            password: "12345678",
+            login: "User",
+        });
+
+    const email = registerResponse.body.email;
+
+    const response = await request(app)
+        .post("/auth/login")
+        .send({
+            emailOrLogin: `${email}`,
+            password: "12345678",
+        });
 
     return response.body.token;
 };
@@ -67,7 +75,7 @@ const testUnauthorizedCases = async () => {
 
 describe("Users", () => {
     describe("GET /me", () => {
-        it("should return 200 and user profile", async () => {
+        it("should return user profile and 200", async () => {
             const token = await createAndLoginUser();
 
             const response = await request(app)
@@ -84,14 +92,14 @@ describe("Users", () => {
     });
 
     describe("PUT /me", () => {
-        it("should return 200 and updated user profile", async () => {
+        it("should update user profile and return 200", async () => {
             const token = await createAndLoginUser();
 
             const response = await request(app)
                 .put("/me")
                 .set("Authorization", `Bearer ${token}`)
                 .send({
-                    newLogin: "Test",
+                    newLogin: "Cool_User",
                     password: "12345678",
                 });
 
@@ -99,6 +107,7 @@ describe("Users", () => {
             expect(response.body).toHaveProperty("id");
             expect(response.body).toHaveProperty("email");
             expect(response.body).toHaveProperty("login");
+            expect(response.body.login).toBe("Cool_User");
         });
 
         it("should return 400 when current user is already using this login", async () => {
@@ -115,7 +124,7 @@ describe("Users", () => {
             expect(response.status).toBe(400);
         });
 
-        it("should return 400 when login is already exists", async () => {
+        it("should return 400 when login is already exists in DB", async () => {
             await request(app).post("/auth/register").send({
                 email: "cooluser@example.com",
                 password: "12345678",
@@ -142,7 +151,7 @@ describe("Users", () => {
                 .put("/me")
                 .set("Authorization", `Bearer ${token}`)
                 .send({
-                    newLogin: "Test",
+                    newLogin: "Cool_User",
                     password: "1234567890",
                 });
 
@@ -153,7 +162,7 @@ describe("Users", () => {
     });
 
     describe("DELETE /me", () => {
-        it("should return 200 and deleted user id", async () => {
+        it("should delete user and return 200", async () => {
             const token = await createAndLoginUser();
 
             const response = await request(app)

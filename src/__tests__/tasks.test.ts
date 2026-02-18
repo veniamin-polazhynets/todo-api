@@ -4,21 +4,38 @@ import { db } from "../db/db";
 import { tasksTable, usersTable } from "../db/schema";
 
 const createAndLoginUser = async () => {
-    await request(app).post("/auth/register").send({
-        email: "tasks@example.com",
-        password: "12345678",
-    });
+    const unique = +Date.now() + Math.random();
 
-    const response = await request(app).post("/auth/login").send({
-        emailOrLogin: "tasks@example.com",
-        password: "12345678",
-    });
+    const registerResponse = await request(app)
+        .post("/auth/register")
+        .send({
+            email: `user${unique}@example.com`,
+            password: "12345678",
+        });
+
+    const email = registerResponse.body.email;
+
+    const response = await request(app)
+        .post("/auth/login")
+        .send({
+            emailOrLogin: `${email}`,
+            password: "12345678",
+        });
 
     return response.body.token;
 };
 
+const createTask = async (token: string, text: string) => {
+    return await request(app)
+        .post("/me/tasks")
+        .set("Authorization", `Bearer ${token}`)
+        .send({
+            text: text,
+        });
+};
+
 const testUnauthorizedCases = async () => {
-    it("should return 401 if user no longer exists", async () => {
+    it("should return 401 when user no longer exists", async () => {
         const token = await createAndLoginUser();
 
         await request(app)
@@ -35,7 +52,7 @@ const testUnauthorizedCases = async () => {
         expect(response.status).toBe(401);
     });
 
-    it("should return 401 if token is invalid or expired", async () => {
+    it("should return 401 when token is invalid or expired", async () => {
         const token = await createAndLoginUser();
 
         const response = await request(app)
@@ -45,7 +62,7 @@ const testUnauthorizedCases = async () => {
         expect(response.status).toBe(401);
     });
 
-    it("should return 401 if authorization header is missing", async () => {
+    it("should return 401 when authorization header is missing", async () => {
         await createAndLoginUser();
 
         const response = await request(app).get("/me/tasks");
@@ -53,7 +70,7 @@ const testUnauthorizedCases = async () => {
         expect(response.status).toBe(401);
     });
 
-    it("should return 401 if authorization header format is invalid", async () => {
+    it("should return 401 when authorization header format is invalid", async () => {
         const token = await createAndLoginUser();
 
         const response = await request(app)
@@ -69,28 +86,19 @@ describe("Tasks", () => {
         it("should create task and return 201", async () => {
             const token = await createAndLoginUser();
 
-            const response = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            const response = await createTask(token, "Walk the dog");
 
             expect(response.status).toBe(201);
             expect(response.body).toHaveProperty("id");
             expect(response.body).toHaveProperty("text");
             expect(response.body).toHaveProperty("isDone");
+            expect(response.body.text).toBe("Walk the dog");
         });
 
-        it("should return 400 if task input data is invalid", async () => {
+        it("should return 400 when task input data is invalid", async () => {
             const token = await createAndLoginUser();
 
-            const response = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "",
-                });
+            const response = await createTask(token, "");
 
             expect(response.status).toBe(400);
         });
@@ -99,7 +107,7 @@ describe("Tasks", () => {
     });
 
     describe("GET /me/tasks", () => {
-        it("should return empty array and 200 if user has no tasks", async () => {
+        it("should return empty array and 200 when user has no tasks", async () => {
             const token = await createAndLoginUser();
 
             const response = await request(app)
@@ -113,26 +121,24 @@ describe("Tasks", () => {
         it("should return tasks array and 200", async () => {
             const token = await createAndLoginUser();
 
-            await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            await createTask(token, "Walk the dog");
 
-            await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "Clean the room",
-                });
+            await createTask(token, "Clean the room");
 
             const response = await request(app)
                 .get("/me/tasks")
                 .set("Authorization", `Bearer ${token}`);
 
             expect(response.status).toBe(200);
-            expect(response.body).toBeInstanceOf(Array);
+            expect(response.body).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        id: expect.any(Number),
+                        text: expect.any(String),
+                        isDone: expect.any(Boolean),
+                    }),
+                ]),
+            );
         });
 
         testUnauthorizedCases();
@@ -142,12 +148,7 @@ describe("Tasks", () => {
         it("should update task and return 200", async () => {
             const token = await createAndLoginUser();
 
-            const createTaskResponse = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            const createTaskResponse = await createTask(token, "Walk the dog");
 
             const taskId = createTaskResponse.body.id;
 
@@ -163,9 +164,11 @@ describe("Tasks", () => {
             expect(updateTaskResponse.body).toHaveProperty("id");
             expect(updateTaskResponse.body).toHaveProperty("text");
             expect(updateTaskResponse.body).toHaveProperty("isDone");
+            expect(updateTaskResponse.body.text).toBe("Clean the room");
+            expect(updateTaskResponse.body.isDone).toBe(true);
         });
 
-        it("should return 404 if task not found", async () => {
+        it("should return 404 when task not found", async () => {
             const token = await createAndLoginUser();
 
             const response = await request(app)
@@ -179,25 +182,10 @@ describe("Tasks", () => {
             expect(response.status).toBe(404);
         });
 
-        it("should return 403 if current user does not own the task", async () => {
-            await request(app).post("/auth/register").send({
-                email: "owner@example.com",
-                password: "12345678",
-            });
+        it("should return 403 when current user does not own the task", async () => {
+            const ownerToken = await createAndLoginUser();
 
-            const ownerLogin = await request(app).post("/auth/login").send({
-                emailOrLogin: "owner@example.com",
-                password: "12345678",
-            });
-
-            const ownerToken = ownerLogin.body.token;
-
-            const ownerResponse = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${ownerToken}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            const ownerResponse = await createTask(ownerToken, "Walk the dog");
 
             const taskId = ownerResponse.body.id;
 
@@ -207,7 +195,7 @@ describe("Tasks", () => {
                 .put(`/me/tasks/${taskId}`)
                 .set("Authorization", `Bearer ${token}`)
                 .send({
-                    text: "Walk the dog",
+                    text: "Clean the room",
                 });
 
             expect(response.status).toBe(403);
@@ -220,12 +208,7 @@ describe("Tasks", () => {
         it("should delete task and return 204", async () => {
             const token = await createAndLoginUser();
 
-            const createTaskResponse = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${token}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            const createTaskResponse = await createTask(token, "Walk the dog");
 
             const taskId = createTaskResponse.body.id;
 
@@ -247,24 +230,9 @@ describe("Tasks", () => {
         });
 
         it("should return 403 if current user does not own the task", async () => {
-            await request(app).post("/auth/register").send({
-                email: "owner@example.com",
-                password: "12345678",
-            });
+            const ownerToken = await createAndLoginUser();
 
-            const ownerLogin = await request(app).post("/auth/login").send({
-                emailOrLogin: "owner@example.com",
-                password: "12345678",
-            });
-
-            const ownerToken = ownerLogin.body.token;
-
-            const ownerResponse = await request(app)
-                .post("/me/tasks")
-                .set("Authorization", `Bearer ${ownerToken}`)
-                .send({
-                    text: "Walk the dog",
-                });
+            const ownerResponse = await createTask(ownerToken, "Walk the dog");
 
             const taskId = ownerResponse.body.id;
 

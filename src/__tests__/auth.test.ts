@@ -3,13 +3,17 @@ import { app } from "..";
 import { db } from "../db/db";
 import { usersTable } from "../db/schema";
 
+const unique = +Date.now();
+
 describe("Auth", () => {
     describe("POST /auth/register", () => {
-        it("should return 201 when a user is created", async () => {
-            const response = await request(app).post("/auth/register").send({
-                email: "auth@example.com",
-                password: "12345678",
-            });
+        it("should create user and return 201", async () => {
+            const response = await request(app)
+                .post("/auth/register")
+                .send({
+                    email: `user${unique}@example.com`,
+                    password: "12345678",
+                });
 
             expect(response.status).toBe(201);
             expect(response.body).toHaveProperty("id");
@@ -17,9 +21,9 @@ describe("Auth", () => {
             expect(response.body).toHaveProperty("login");
         });
 
-        it("should return 400 when invalid credentials are received or email or login exist", async () => {
+        it("should return 400 when credentials are invalid or email/login already exists in DB", async () => {
             const response = await request(app).post("/auth/register").send({
-                email: "auth",
+                email: "user",
                 password: "1234",
             });
 
@@ -28,31 +32,37 @@ describe("Auth", () => {
     });
 
     describe("POST /auth/login", () => {
-        it("should return 200 when a token is received", async () => {
-            await request(app).post("/auth/register").send({
-                email: "auth@example.com",
-                password: "12345678",
-            });
+        it("should return token and 200", async () => {
+            const registerResponse = await request(app)
+                .post("/auth/register")
+                .send({
+                    email: `user${unique}@example.com`,
+                    password: "12345678",
+                });
 
-            const response = await request(app).post("/auth/login").send({
-                emailOrLogin: "auth@example.com",
-                password: "12345678",
-            });
+            const email = registerResponse.body.email;
 
-            expect(response.status).toBe(200);
-            expect(response.body).toHaveProperty("token");
+            const loginResponse = await request(app)
+                .post("/auth/login")
+                .send({
+                    emailOrLogin: `${email}`,
+                    password: "12345678",
+                });
+
+            expect(loginResponse.status).toBe(200);
+            expect(loginResponse.body).toHaveProperty("token");
         });
 
-        it("should return 400 when invalid credentials are received", async () => {
+        it("should return 400 when input data is invalid", async () => {
             const response = await request(app).post("/auth/login").send({
-                emailOrLogin: "auth",
+                emailOrLogin: "user",
                 password: "1234",
             });
 
             expect(response.status).toBe(400);
         });
 
-        it("should return 401 when password is incorrect", async () => {
+        it("should return 401 when credentials are invalid", async () => {
             await request(app).post("/auth/register").send({
                 email: "wrongpassword@gmail.com",
                 password: "12345678",

@@ -11,6 +11,7 @@ This application is created for managing daily tasks. Users can register and man
 - PostgreSQL
 - Drizzle ORM
 - Zod
+- Jest & Supertest
 - Swagger
 - Render (Deployment)
 
@@ -19,8 +20,9 @@ This application is created for managing daily tasks. Users can register and man
 - Log in with email or login (username)
 - JWT authentication
 - CRUD operations for tasks
-- Input validation with Zod
 - Centralized error handling
+- Input validation with Zod
+- Integration testing with Jest & Supertest
 
 ## API
 ### Auth
@@ -79,7 +81,7 @@ SECRET_KEY=your_secret_key
     - _Centralized error handling using Express middleware and custom HTTP error classes_
 - [x] Input Validation
     - _Input data validation using Zod schemas_
-- [ ] Integration Tests
+- [x] Integration Tests
     - _Automated API testing using Jest & Supertest_
 ### Optional Features
 - [x] Swagger API documentation
