@@ -1,5 +1,5 @@
 import request from "supertest";
-import { app } from "..";
+import { app } from "../app";
 import { db } from "../db/db";
 import { tasksTable, usersTable } from "../db/schema";
 
@@ -251,9 +251,6 @@ describe("Tasks", () => {
 
 afterEach(async () => {
     await db.delete(tasksTable);
-});
-
-afterEach(async () => {
     await db.delete(usersTable);
 });
 

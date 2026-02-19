@@ -1,5 +1,5 @@
 import request from "supertest";
-import { app } from "..";
+import { app } from "../app";
 import { db } from "../db/db";
 import { usersTable } from "../db/schema";
 

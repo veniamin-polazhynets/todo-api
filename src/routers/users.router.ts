@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
-import { usersService } from "../service/users.service";
+import { usersService } from "../services/users.service";
 import { deleteUserSchema } from "../schemas/users/delete-user.schema";
 import { validate } from "../middleware/validation.middleware";
 import { updateUserSchema } from "../schemas/users/update-user.schema";

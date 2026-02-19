@@ -1,7 +1,7 @@
 import { eq, or } from "drizzle-orm";
 import { CreateUserDao, User } from "../types/user";
-import { db } from "./db";
-import { usersTable } from "./schema";
+import { db } from "../db/db";
+import { usersTable } from "../db/schema";
 
 export const usersRepository = {
     async createUser(dao: CreateUserDao): Promise<User> {

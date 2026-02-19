@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { jsonwebtoken } from "../application/jwt";
 import { UnauthorizedError } from "../application/errors/http.errors";
-import { usersRepository } from "../db/users.repository";
+import { usersRepository } from "../repositories/users.repository";
 
 export const authMiddleware = async (
     req: Request,

@@ -2,7 +2,7 @@ import {
     ForbiddenError,
     NotFoundError,
 } from "../application/errors/http.errors";
-import { tasksRepository } from "../db/tasks.repository";
+import { tasksRepository } from "../repositories/tasks.repository";
 import { CreateTaskDto } from "../schemas/tasks/create-task.schema";
 import { UpdateTaskDto } from "../schemas/tasks/update-task.schema";
 import { TaskResponse, UpdateTaskDao } from "../types/task";

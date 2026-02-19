@@ -4,7 +4,7 @@ import {
 } from "../application/errors/http.errors";
 import { compareHash, hashPassword } from "../application/hash";
 import { jsonwebtoken } from "../application/jwt";
-import { usersRepository } from "../db/users.repository";
+import { usersRepository } from "../repositories/users.repository";
 import { LoginDto } from "../schemas/users/login.schema";
 import { RegistrationDto } from "../schemas/users/registration.schema";
 import { UserResponse } from "../types/user";

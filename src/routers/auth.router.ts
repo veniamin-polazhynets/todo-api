@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { authService } from "../service/auth.service";
+import { authService } from "../services/auth.service";
 import { validate } from "../middleware/validation.middleware";
 import { registrationSchema } from "../schemas/users/registration.schema";
 import { loginSchema } from "../schemas/users/login.schema";

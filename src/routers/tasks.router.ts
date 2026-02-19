@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
-import { tasksService } from "../service/tasks.service";
+import { tasksService } from "../services/tasks.service";
 import { validate } from "../middleware/validation.middleware";
 import { createTaskSchema } from "../schemas/tasks/create-task.schema";
 import { updateTaskSchema } from "../schemas/tasks/update-task.schema";

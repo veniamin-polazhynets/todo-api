@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { CreateTaskDao, Task, UpdateTaskDao } from "../types/task";
-import { db } from "./db";
-import { tasksTable } from "./schema";
+import { db } from "../db/db";
+import { tasksTable } from "../db/schema";
 
 export const tasksRepository = {
     async createTask(dao: CreateTaskDao): Promise<Task> {

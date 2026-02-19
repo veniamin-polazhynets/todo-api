@@ -3,7 +3,7 @@ import {
     NotFoundError,
 } from "../application/errors/http.errors";
 import { compareHash } from "../application/hash";
-import { usersRepository } from "../db/users.repository";
+import { usersRepository } from "../repositories/users.repository";
 import { DeleteUserDto } from "../schemas/users/delete-user.schema";
 import { UpdateUserDto } from "../schemas/users/update-user.schema";
 import { UserResponse } from "../types/user";
@@ -12,18 +12,10 @@ export const usersService = {
     async getMyProfile(userId: number): Promise<UserResponse> {
         const user = await usersRepository.findUserById(userId);
 
-        if (!user) {
-            throw new NotFoundError("User not found");
-        }
-
-        if (!user.login) {
-            throw new BadRequestError("User login is not set");
-        }
-
         return {
             id: user.id,
             email: user.email,
-            login: user.login,
+            login: user.login!,
         };
     },
 
@@ -32,10 +24,6 @@ export const usersService = {
         dto: UpdateUserDto,
     ): Promise<UserResponse> {
         const user = await usersRepository.findUserById(userId);
-
-        if (!user) {
-            throw new NotFoundError("User not found");
-        }
 
         if (dto.newLogin === user.login) {
             throw new BadRequestError("You are already using this login");
@@ -72,10 +60,6 @@ export const usersService = {
 
     async deleteMyAccount(userId: number, dto: DeleteUserDto): Promise<number> {
         const user = await usersRepository.findUserById(userId);
-
-        if (!user) {
-            throw new NotFoundError("User not found");
-        }
 
         const isHashesEqual = await compareHash(
             dto.password,
