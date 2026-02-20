@@ -58,7 +58,9 @@ Create `.env` file in project root:
 ```bash
 PORT=3000
 DATABASE_URL=your_postgresql_database_url
+TEST_DATABASE_URL=your_postgresql_test_database_url
 SECRET_KEY=your_secret_key
+NODE_ENV=development
 ```
 
 ## Roadmap
