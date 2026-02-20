@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "./dist",
 
     "types": ["node", "jest"],
@@ -12,6 +13,6 @@
     "skipLibCheck": true,
     "sourceMap": true
   },
-  "include": ["src", "jest.setup.ts"],
-  "exclude": ["drizzle.config.ts"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "drizzle.config.ts", "**/*.test.ts"]
 }
