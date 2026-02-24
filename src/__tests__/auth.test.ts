@@ -21,13 +21,31 @@ describe("Auth", () => {
             expect(response.body).toHaveProperty("login");
         });
 
-        it("should return 400 when credentials are invalid or email/login already exists in DB", async () => {
+        it("should return 400 when credentials are invalid", async () => {
             const response = await request(app).post("/auth/register").send({
                 email: "user",
                 password: "1234",
             });
 
             expect(response.status).toBe(400);
+        });
+
+        it("should return 409 when email or login already exist in DB", async () => {
+            const existingUser = await request(app)
+                .post("/auth/register")
+                .send({
+                    email: `user${unique}@example.com`,
+                    password: "12345678",
+                });
+
+            const response = await request(app)
+                .post("/auth/register")
+                .send({
+                    email: `${existingUser.body.email}`,
+                    password: "12345678",
+                });
+            
+            expect(response.status).toBe(409);
         });
     });
 

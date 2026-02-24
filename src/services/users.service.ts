@@ -1,5 +1,6 @@
 import {
     BadRequestError,
+    ConflictError,
     NotFoundError,
 } from "../application/errors/http.errors";
 import { compareHash } from "../application/hash";
@@ -34,9 +35,7 @@ export const usersService = {
                 dto.newLogin,
             );
             if (existingLogin) {
-                throw new BadRequestError(
-                    "User with this login already exists",
-                );
+                throw new ConflictError("User with this login already exists");
             }
         }
 

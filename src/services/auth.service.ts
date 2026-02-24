@@ -1,5 +1,6 @@
 import {
     BadRequestError,
+    ConflictError,
     UnauthorizedError,
 } from "../application/errors/http.errors";
 import { compareHash, hashPassword } from "../application/hash";
@@ -16,7 +17,7 @@ export const authService = {
         const existingEmail = await usersRepository.findUserByEmail(dto.email);
 
         if (existingEmail) {
-            throw new BadRequestError("User with this email already exists");
+            throw new ConflictError("User with this email already exists");
         }
 
         if (dto.login) {
@@ -24,9 +25,7 @@ export const authService = {
                 dto.login,
             );
             if (existingLogin) {
-                throw new BadRequestError(
-                    "User with this login already exists",
-                );
+                throw new ConflictError("User with this login already exists");
             }
         }
 

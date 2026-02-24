@@ -184,6 +184,10 @@ const options = {
                 NotFound: {
                     description: "Resource or entity not found",
                 },
+                Conflict: {
+                    description:
+                        "Conflict with the current state of the server",
+                },
             },
         },
         security: [{ bearerAuth: [] }],

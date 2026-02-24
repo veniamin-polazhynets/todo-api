@@ -124,7 +124,7 @@ describe("Users", () => {
             expect(response.status).toBe(400);
         });
 
-        it("should return 400 when login is already exists in DB", async () => {
+        it("should return 409 when login is already exists in DB", async () => {
             await request(app).post("/auth/register").send({
                 email: "cooluser@example.com",
                 password: "12345678",
@@ -141,7 +141,7 @@ describe("Users", () => {
                     password: "12345678",
                 });
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(409);
         });
 
         it("should return 400 when password is invalid", async () => {

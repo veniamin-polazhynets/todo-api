@@ -69,6 +69,8 @@ usersRouter.get(
  *         $ref: '#/components/responses/BadRequest'
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
+ *       409:
+ *         $ref: '#/components/responses/Conflict'
  */
 usersRouter.put(
     "/",

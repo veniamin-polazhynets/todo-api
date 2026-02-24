@@ -28,6 +28,8 @@ export const authRouter = Router();
  *               $ref: '#/components/schemas/UserResponse'
  *       400:
  *         $ref: '#/components/responses/BadRequest'
+ *       409:
+ *         $ref: '#/components/responses/Conflict'
  */
 authRouter.post(
     "/register",
