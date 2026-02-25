@@ -2,14 +2,14 @@
   "name": "todo-api",
   "version": "1.0.0",
   "description": "REST API for a To-Do List application built with Express, PostgreSQL and Drizzle ORM.",
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
   "repository": "https://github.com/Veniamin1411/todo-api.git",
   "author": "Veniamin Polazhynets",
   "license": "MIT",
   "scripts": {
     "dev": "ts-node-dev --files src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "test": "cross-env NODE_ENV=test jest --runInBand"
   },
   "dependencies": {
