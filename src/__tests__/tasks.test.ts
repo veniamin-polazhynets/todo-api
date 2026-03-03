@@ -115,7 +115,13 @@ describe("Tasks", () => {
                 .set("Authorization", `Bearer ${token}`);
 
             expect(response.status).toBe(200);
-            expect(response.body).toEqual([]);
+            expect(response.body).toHaveProperty("data");
+            expect(response.body).toHaveProperty("meta");
+            expect(response.body.data).toEqual([]);
+            expect(response.body.meta).toHaveProperty("total");
+            expect(response.body.meta).toHaveProperty("page");
+            expect(response.body.meta).toHaveProperty("pageSize");
+            expect(response.body.meta).toHaveProperty("totalPages");
         });
 
         it("should return tasks array and 200", async () => {
@@ -130,7 +136,9 @@ describe("Tasks", () => {
                 .set("Authorization", `Bearer ${token}`);
 
             expect(response.status).toBe(200);
-            expect(response.body).toEqual(
+            expect(response.body).toHaveProperty("data");
+            expect(response.body).toHaveProperty("meta");
+            expect(response.body.data).toEqual(
                 expect.arrayContaining([
                     expect.objectContaining({
                         id: expect.any(Number),
@@ -139,6 +147,30 @@ describe("Tasks", () => {
                     }),
                 ]),
             );
+            expect(response.body.meta).toHaveProperty("total");
+            expect(response.body.meta).toHaveProperty("page");
+            expect(response.body.meta).toHaveProperty("pageSize");
+            expect(response.body.meta).toHaveProperty("totalPages");
+        });
+
+        it("should return 400 when query parameter 'page' is invalid", async () => {
+            const token = await createAndLoginUser();
+
+            const response = await request(app)
+                .get("/me/tasks?page=0")
+                .set("Authorization", `Bearer ${token}`);
+
+            expect(response.status).toBe(400);
+        });
+
+        it("should return 400 when query parameter 'pageSize' is invalid", async () => {
+            const token = await createAndLoginUser();
+
+            const response = await request(app)
+                .get("/me/tasks?pageSize=100")
+                .set("Authorization", `Bearer ${token}`);
+
+            expect(response.status).toBe(400);
         });
 
         testUnauthorizedCases();

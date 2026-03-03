@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authService } from "../services/auth.service";
-import { validate } from "../middleware/validation.middleware";
+import { validateBody } from "../middleware/body-validation.middleware";
 import { registrationSchema } from "../schemas/users/registration.schema";
 import { loginSchema } from "../schemas/users/login.schema";
 
@@ -33,7 +33,7 @@ export const authRouter = Router();
  */
 authRouter.post(
     "/register",
-    validate(registrationSchema),
+    validateBody(registrationSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const user = await authService.registration(req.body);
@@ -69,7 +69,7 @@ authRouter.post(
  */
 authRouter.post(
     "/login",
-    validate(loginSchema),
+    validateBody(loginSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const token = await authService.login(req.body);

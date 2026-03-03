@@ -4,8 +4,9 @@ import {
 } from "../application/errors/http.errors";
 import { tasksRepository } from "../repositories/tasks.repository";
 import { CreateTaskDto } from "../schemas/tasks/create-task.schema";
+import { QueryTaskDto } from "../schemas/tasks/query-task.schema";
 import { UpdateTaskDto } from "../schemas/tasks/update-task.schema";
-import { TaskResponse, UpdateTaskDao } from "../types/task";
+import { TaskArrayResponse, TaskResponse, UpdateTaskDao } from "../types/task";
 
 export const tasksService = {
     async createTask(
@@ -25,10 +26,22 @@ export const tasksService = {
         };
     },
 
-    async getMyTasks(userId: number): Promise<TaskResponse[]> {
-        const tasks = await tasksRepository.findTasksByUserId(userId);
+    async getMyTasks(
+        userId: number,
+        dto: QueryTaskDto,
+    ): Promise<TaskArrayResponse> {
+        const page = dto.page ?? 1;
+        const pageSize = dto.pageSize ?? 10;
 
-        return tasks.map(({ userId, ...task }) => task);
+        const result = await tasksRepository.findTasksByUserId(userId, {
+            page,
+            pageSize,
+        });
+
+        return {
+            data: result.data.map(({ userId, ...task }) => task),
+            meta: result.meta,
+        };
     },
 
     async updateTask(

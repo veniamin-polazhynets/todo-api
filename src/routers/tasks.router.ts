@@ -1,9 +1,14 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { tasksService } from "../services/tasks.service";
-import { validate } from "../middleware/validation.middleware";
+import { validateBody } from "../middleware/body-validation.middleware";
 import { createTaskSchema } from "../schemas/tasks/create-task.schema";
 import { updateTaskSchema } from "../schemas/tasks/update-task.schema";
+import {
+    QueryTaskDto,
+    queryTaskSchema,
+} from "../schemas/tasks/query-task.schema";
+import { validateQuery } from "../middleware/query-validation.middleware";
 
 export const tasksRouter = Router();
 
@@ -37,7 +42,7 @@ export const tasksRouter = Router();
 tasksRouter.post(
     "/",
     authMiddleware,
-    validate(createTaskSchema),
+    validateBody(createTaskSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task = await tasksService.createTask(req.body, req.user.id);
@@ -57,24 +62,59 @@ tasksRouter.post(
  *       - Tasks
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           example: 1
+ *           description: The number of the page of the tasks list
+ *       - in: query
+ *         name: pageSize
+ *         schema:
+ *           type: integer
+ *           example: 10
+ *           description: The number of items to return
  *     responses:
  *       200:
  *         description: Successfully got tasks
  *         content:
  *           application/json:
  *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/TaskResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/TaskResponse'
+ *                 meta:
+ *                   type: object
+ *                   properties:
+ *                     total:
+ *                       type: integer
+ *                       example: 20
+ *                     page:
+ *                       type: integer
+ *                       example: 1
+ *                     pageSize:
+ *                       type: integer
+ *                       example: 10
+ *                     totalPages:
+ *                       type: integer
+ *                       example: 2
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
 tasksRouter.get(
     "/",
     authMiddleware,
+    validateQuery(queryTaskSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const tasks = await tasksService.getMyTasks(req.user.id);
+            const tasks = await tasksService.getMyTasks(
+                req.user.id,
+                req.validatedQuery,
+            );
             res.status(200).json(tasks);
         } catch (error) {
             next(error);
@@ -128,7 +168,7 @@ tasksRouter.get(
 tasksRouter.put(
     "/:id",
     authMiddleware,
-    validate(updateTaskSchema),
+    validateBody(updateTaskSchema),
     async (req: Request, res: Response, next: NextFunction) => {
         try {
             const task = await tasksService.updateTask(
