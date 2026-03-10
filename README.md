@@ -40,6 +40,35 @@ This application is created for managing daily tasks. Users can register and man
 - PUT /me/tasks/:id
 - DELETE /me/tasks/:id
 
+## Base URL
+https://your-app.onrender.com
+
+## Flow Example
+### Request
+Create a task:
+
+POST /me/tasks
+
+Request body:
+
+```json
+{
+    "text": "Walk the dog"
+}
+```
+
+### Response
+201 Created
+
+Response body:
+```json
+{
+    "id": 1,
+    "text": "Walk the dog",
+    "isDone": false
+}
+```
+
 ## Installation
 ```bash
 git clone https://github.com/Veniamin1411/todo-api.git
@@ -62,6 +91,18 @@ TEST_DATABASE_URL=your_postgresql_test_database_url
 SECRET_KEY=your_secret_key
 NODE_ENV=development
 ```
+
+## Deployment
+The API was deployed on Render for testing purposes.
+
+Due to the free tier limitations, the deployment may not always be available.
+
+You can run the project locally by following the installation instructions.
+
+## API Documentation
+Swagger docs are available at:
+
+https://your-app.onrender.com/api-docs
 
 ## Roadmap
 ### Main Features

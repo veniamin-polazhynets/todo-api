@@ -44,7 +44,7 @@ describe("Auth", () => {
                     email: `${existingUser.body.email}`,
                     password: "12345678",
                 });
-            
+
             expect(response.status).toBe(409);
         });
     });
