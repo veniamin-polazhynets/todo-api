@@ -40,9 +40,6 @@ This application is created for managing daily tasks. Users can register and man
 - PUT /me/tasks/:id
 - DELETE /me/tasks/:id
 
-## Base URL
-https://your-app.onrender.com
-
 ## Flow Example
 ### Request
 Create a task:
@@ -71,7 +68,7 @@ Response body:
 
 ## Installation
 ```bash
-git clone https://github.com/Veniamin1411/todo-api.git
+git clone https://github.com/veniamin-polazhynets/todo-api.git
 cd todo-api
 yarn install
 ```
